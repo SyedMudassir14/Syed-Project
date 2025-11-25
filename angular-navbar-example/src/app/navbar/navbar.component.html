@@ -1,0 +1,31 @@
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar__brand">
+    <a class="navbar__logo" routerLink="/" (click)="closeMenu()">MyCompany</a>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMenuOpen"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <ul class="navbar__links" [class.is-open]="isMenuOpen">
+    <li *ngFor="let tab of tabs" class="navbar__item">
+      <a
+        class="navbar__link"
+        routerLink="{{ tab.path }}"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+      >
+        {{ tab.label }}
+      </a>
+    </li>
+  </ul>
+</nav>
